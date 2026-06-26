@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Disenosys | Job Application</title>
+<style>
+  :root{
+    --navy:#141755;
+    --cyan:#2BB8FD;
+    --bg-wave:#F0F1F6;
+    --bg-content:#FFFFFF;
+    --text-body:#4B4B4B;
+    --grad-start:#0F1242;
+    --grad-mid:#1777C5;
+    --border:#D8DAE6;
+    --error:#C0392B;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Inter',Arial,sans-serif;
+    background:var(--bg-wave);
+    color:var(--text-body);
+  }
+  header{
+    background:var(--navy);
+    padding:22px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .logo{
+    font-weight:800;
+    font-size:20px;
+    letter-spacing:0.3px;
+    background:linear-gradient(90deg,var(--grad-start),var(--grad-mid));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  header .logo{ color:#FFFFFF; background:none; -webkit-text-fill-color:#FFFFFF;}
+  .tag{
+    color:#AEB4E0;
+    font-size:13px;
+  }
+  .wave{
+    position:relative;
+    background:var(--bg-wave);
+    padding-bottom:40px;
+  }
+  .hero{
+    max-width:760px;
+    margin:0 auto;
+    padding:48px 24px 20px;
+    text-align:center;
+  }
+  .hero h1{
+    color:var(--navy);
+    font-size:28px;
+    margin:0 0 10px;
+  }
+  .hero p{
+    font-size:15px;
+    color:var(--text-body);
+    margin:0;
+  }
+  .card{
+    max-width:760px;
+    margin:0 auto 60px;
+    background:var(--bg-content);
+    border-radius:10px;
+    box-shadow:0 8px 30px rgba(20,23,85,0.08);
+    padding:36px 32px;
+  }
+  .section-title{
+    color:var(--navy);
+    font-size:16px;
+    font-weight:700;
+    margin:0 0 18px;
+    padding-bottom:8px;
+    border-bottom:2px solid var(--cyan);
+  }
+  .section{ margin-bottom:34px; }
+  .row{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-bottom:16px;
+  }
+  .field{
+    flex:1 1 220px;
+    display:flex;
+    flex-direction:column;
+  }
+  label{
+    font-size:13px;
+    font-weight:600;
+    color:var(--navy);
+    margin-bottom:6px;
+  }
+  label .opt{
+    font-weight:400;
+    color:#8A8FAE;
+    font-size:12px;
+  }
+  input, select, textarea{
+    border:1px solid var(--border);
+    border-radius:6px;
+    padding:10px 12px;
+    font-size:14px;
+    font-family:inherit;
+    color:var(--text-body);
+    background:#fff;
+  }
+  input:focus, select:focus, textarea:focus{
+    outline:none;
+    border-color:var(--cyan);
+    box-shadow:0 0 0 3px rgba(43,184,253,0.15);
+  }
+  select[multiple]{
+    min-height:110px;
+  }
+  .job-block{
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:20px;
+    margin-bottom:16px;
+    position:relative;
+    background:#FAFBFE;
+  }
+  .job-block h4{
+    margin:0 0 14px;
+    color:var(--navy);
+    font-size:14px;
+  }
+  .remove-job{
+    position:absolute;
+    top:14px;
+    right:14px;
+    background:none;
+    border:none;
+    color:var(--error);
+    font-size:13px;
+    cursor:pointer;
+    font-weight:600;
+  }
+  .add-btn{
+    background:#fff;
+    border:2px dashed var(--cyan);
+    color:var(--navy);
+    font-weight:600;
+    border-radius:8px;
+    padding:12px;
+    width:100%;
+    cursor:pointer;
+    font-size:14px;
+  }
+  .add-btn:hover{ background:#F0FAFF; }
+  .toggle-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .toggle-row input{ width:auto; }
+  .toggle-row label{ margin:0; }
+  .file-drop{
+    border:1px solid var(--border);
+    border-radius:6px;
+    padding:14px;
+    background:#fff;
+    font-size:13px;
+  }
+  .submit-btn{
+    width:100%;
+    background:var(--navy);
+    color:#fff;
+    border:none;
+    padding:14px;
+    font-size:15px;
+    font-weight:700;
+    border-radius:6px;
+    cursor:pointer;
+    margin-top:10px;
+  }
+  .submit-btn:disabled{
+    opacity:0.6;
+    cursor:not-allowed;
+  }
+  .submit-btn:hover:not(:disabled){ background:#1C2070; }
+  .hint{ font-size:12px; color:#8A8FAE; margin-top:4px; }
+  .status{
+    text-align:center;
+    font-size:14px;
+    margin-top:14px;
+    min-height:18px;
+  }
+  .status.error{ color:var(--error); }
+  .status.success{ color:#1B7F4D; }
+  footer{
+    background:var(--navy);
+    color:#AEB4E0;
+    text-align:center;
+    font-size:12px;
+    padding:18px;
+  }
+  .success-screen{
+    max-width:760px;
+    margin:60px auto;
+    background:#fff;
+    border-radius:10px;
+    box-shadow:0 8px 30px rgba(20,23,85,0.08);
+    padding:50px 32px;
+    text-align:center;
+    display:none;
+  }
+  .success-screen h2{ color:var(--navy); }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="logo">DISENOSYS</div>
+    <div class="tag">Engineering Talent. Engineered.</div>
+  </div>
+  <div class="tag">Job Application</div>
+</header>
+
+<div class="wave">
+  <div class="hero">
+    <h1>Apply for a position</h1>
+    <p>Fill in your details below. Add every job you've worked, one block at a time, and upload your resume. We'll get back to you after review.</p>
+  </div>
+
+  <form class="card" id="appForm">
+
+    <div class="section">
+      <div class="section-title">Basic Details</div>
+      <div class="row">
+        <div class="field">
+          <label>Full Name</label>
+          <input type="text" name="fullName" required>
+        </div>
+        <div class="field">
+          <label>Age</label>
+          <input type="number" name="age" min="16" max="70" required>
+        </div>
+        <div class="field">
+          <label>Date of Birth</label>
+          <input type="date" name="dob" required>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label>Email</label>
+          <input type="email" name="email" required>
+        </div>
+        <div class="field">
+          <label>Phone Number</label>
+          <input type="tel" name="phone" required>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label>Graduation - Degree &amp; Branch</label>
+          <input type="text" name="gradDegree" placeholder="e.g. B.E Mechanical" required>
+        </div>
+        <div class="field">
+          <label>Graduation - Year of Passing</label>
+          <input type="number" name="gradYear" min="1990" max="2030" required>
+        </div>
+        <div class="field">
+          <label>Post Graduation - Year of Passing <span class="opt">(optional)</span></label>
+          <input type="number" name="pgYear" min="1990" max="2030">
+        </div>
+      </div>
+      <div class="row">
+        <div class="field" style="flex:1 1 100%;">
+          <label>Position Applied For</label>
+          <select name="position" required>
+            <option value="" disabled selected>Select position</option>
+            <option>BIW Design Engineer - CATIA V5</option>
+            <option>Plastic Trims Design Engineer - CATIA V5</option>
+            <option>BIW Design Engineer - Siemens NX</option>
+            <option>Plastic Trims Design Engineer - Siemens NX</option>
+            <option>BIW Design Engineer - Creo</option>
+            <option>Plastic Trims Design Engineer - Creo</option>
+            <option>Industrial Automation Engineer - SolidWorks</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label>Current Location</label>
+          <input type="text" name="currentLocation" placeholder="City, State" required>
+        </div>
+        <div class="field">
+          <label>Notice Period</label>
+          <select name="noticePeriod" required>
+            <option value="" disabled selected>Select notice period</option>
+            <option>Immediate Joiner</option>
+            <option>15 Days</option>
+            <option>1 Month</option>
+            <option>2 Months</option>
+            <option>3 Months</option>
+            <option>More than 3 Months</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label>Current CTC <span class="opt">(per annum, in INR. Enter 0 if fresher)</span></label>
+          <input type="number" name="currentCTC" min="0" step="0.01" required>
+        </div>
+        <div class="field">
+          <label>Expected CTC <span class="opt">(per annum, in INR)</span></label>
+          <input type="number" name="expectedCTC" min="0" step="0.01" required>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Work Experience</div>
+      <div class="toggle-row">
+        <input type="checkbox" id="hasExperience" checked>
+        <label for="hasExperience">I have prior work experience</label>
+      </div>
+
+      <div id="jobsContainer"></div>
+
+      <button type="button" class="add-btn" id="addJobBtn">+ Add another company</button>
+      <div class="hint" id="jobLimitHint"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Resume</div>
+      <div class="field">
+        <label>Upload Resume <span class="opt">(PDF or Word, max 5 MB)</span></label>
+        <input type="file" name="resume" id="resumeInput" accept=".pdf,.doc,.docx" required class="file-drop">
+      </div>
+    </div>
+
+    <button type="submit" class="submit-btn" id="submitBtn">Submit Application</button>
+    <div class="status" id="statusMsg"></div>
+  </form>
+
+  <div class="success-screen" id="successScreen">
+    <h2>Application received</h2>
+    <p>Thank you for applying to Disenosys. Our team will review your profile and reach out if there's a match.</p>
+  </div>
+</div>
+
+<footer>
+  &copy; 2026 Disenosys Edtech Private Limited. All applications are reviewed confidentially.
+</footer>
+
+<script>
+// ===== CONFIG =====
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw5JCg3rL4512WzaXY62lRdJW_h2cb3d7q5gIQNftw_4c0FeTJxcTKbQs7THZe4SuHjOQ/exec";
+const MAX_JOBS = 5;
+
+const INDUSTRIES = [
+  "Automotive","Locomotive & Rail Systems","Aerospace & Defense",
+  "Medical Devices & Bio-Engineering","Heavy Machinery & Off-Highway Vehicles",
+  "Industrial Automation & Robotics","Energy & Power Generation","Renewable Energy",
+  "Oil & Gas / Petrochemicals","Consumer Electronics & High-Tech","HVAC & Building Services",
+  "Marine & Naval Architecture","Process & Chemical Industries","Engineering Services Providers"
+];
+
+const DEPARTMENTS = [
+  "Design & Development (R&D)","Quality Assurance & Quality Control (QA/QC)",
+  "Production & Manufacturing","Supply Chain Management & Logistics",
+  "Procurement & Purchasing","Maintenance & Engineering Services",
+  "Sales & Business Development","Human Resources & Talent Acquisition",
+  "Finance & Accounts","Health, Safety, and Environment (HSE)"
+];
+
+const SOFTWARE = [
+  "CATIA V5","AutoCAD","Siemens NX","Creo","Solidworks",
+  "Ansys","Hypermesh","ANSA","LS-Dyna","Abaqus"
+];
+
+const YEARS = Array.from({length:41}, (_,i)=>i); // 0-40 years
+const MONTHS = Array.from({length:12}, (_,i)=>i); // 0-11 months
+
+let jobCount = 0;
+
+function optionsHtml(arr, placeholder){
+  let html = `<option value="" disabled selected>${placeholder}</option>`;
+  arr.forEach(v => html += `<option value="${v}">${v}</option>`);
+  return html;
+}
+
+function addJobBlock(){
+  if(jobCount >= MAX_JOBS){
+    document.getElementById('jobLimitHint').textContent = `Maximum ${MAX_JOBS} companies can be added.`;
+    return;
+  }
+  jobCount++;
+  const idx = jobCount;
+  const wrap = document.createElement('div');
+  wrap.className = 'job-block';
+  wrap.dataset.idx = idx;
+  wrap.innerHTML = `
+    <button type="button" class="remove-job">Remove</button>
+    <h4>Company ${idx}</h4>
+    <div class="row">
+      <div class="field" style="flex:1 1 100%;">
+        <label>Company Name</label>
+        <input type="text" name="job${idx}_company" required>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label>Duration - Years</label>
+        <select name="job${idx}_years" required>${optionsHtml(YEARS,"Years")}</select>
+      </div>
+      <div class="field">
+        <label>Duration - Months</label>
+        <select name="job${idx}_months" required>${optionsHtml(MONTHS,"Months")}</select>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label>Industry</label>
+        <select name="job${idx}_industry" required>${optionsHtml(INDUSTRIES,"Select industry")}</select>
+      </div>
+      <div class="field">
+        <label>Department</label>
+        <select name="job${idx}_department" required>${optionsHtml(DEPARTMENTS,"Select department")}</select>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field" style="flex:1 1 100%;">
+        <label>Software Used <span class="opt">(hold Ctrl/Cmd to select multiple)</span></label>
+        <select name="job${idx}_software" multiple required>
+          ${SOFTWARE.map(s=>`<option value="${s}">${s}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+  `;
+  wrap.querySelector('.remove-job').addEventListener('click', () => {
+    wrap.remove();
+    jobCount--;
+    document.getElementById('jobLimitHint').textContent = '';
+  });
+  document.getElementById('jobsContainer').appendChild(wrap);
+  document.getElementById('jobLimitHint').textContent = '';
+}
+
+document.getElementById('addJobBtn').addEventListener('click', addJobBlock);
+
+const hasExpBox = document.getElementById('hasExperience');
+function syncExperienceState(){
+  const jobsContainer = document.getElementById('jobsContainer');
+  const addBtn = document.getElementById('addJobBtn');
+  if(hasExpBox.checked){
+    jobsContainer.style.display = '';
+    addBtn.style.display = '';
+    if(jobCount === 0) addJobBlock();
+  } else {
+    jobsContainer.innerHTML = '';
+    jobCount = 0;
+    jobsContainer.style.display = 'none';
+    addBtn.style.display = 'none';
+  }
+}
+hasExpBox.addEventListener('change', syncExperienceState);
+syncExperienceState();
+
+function fileToBase64(file){
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result.split(',')[1]);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+document.getElementById('appForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const submitBtn = document.getElementById('submitBtn');
+  const statusMsg = document.getElementById('statusMsg');
+  statusMsg.className = 'status';
+  statusMsg.textContent = '';
+
+  const form = e.target;
+  const fd = new FormData(form);
+
+  const data = {
+    fullName: fd.get('fullName'),
+    age: fd.get('age'),
+    dob: fd.get('dob'),
+    email: fd.get('email'),
+    phone: fd.get('phone'),
+    gradDegree: fd.get('gradDegree'),
+    gradYear: fd.get('gradYear'),
+    pgYear: fd.get('pgYear') || '',
+    position: fd.get('position'),
+    currentLocation: fd.get('currentLocation'),
+    noticePeriod: fd.get('noticePeriod'),
+    currentCTC: fd.get('currentCTC'),
+    expectedCTC: fd.get('expectedCTC'),
+    hasExperience: hasExpBox.checked,
+    jobs: []
+  };
+
+  document.querySelectorAll('.job-block').forEach(block => {
+    const idx = block.dataset.idx;
+    const softwareSelect = block.querySelector(`select[name="job${idx}_software"]`);
+    const software = Array.from(softwareSelect.selectedOptions).map(o => o.value).join(', ');
+    data.jobs.push({
+      company: fd.get(`job${idx}_company`) || '',
+      years: fd.get(`job${idx}_years`) || '0',
+      months: fd.get(`job${idx}_months`) || '0',
+      industry: fd.get(`job${idx}_industry`) || '',
+      department: fd.get(`job${idx}_department`) || '',
+      software: software
+    });
+  });
+
+  const resumeFile = document.getElementById('resumeInput').files[0];
+  if(!resumeFile){
+    statusMsg.className = 'status error';
+    statusMsg.textContent = 'Please attach your resume.';
+    return;
+  }
+  if(resumeFile.size > 5 * 1024 * 1024){
+    statusMsg.className = 'status error';
+    statusMsg.textContent = 'Resume file is larger than 5 MB. Please compress and try again.';
+    return;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Submitting...';
+
+  try{
+    data.resumeName = resumeFile.name;
+    data.resumeMime = resumeFile.type || 'application/octet-stream';
+    data.resumeBase64 = await fileToBase64(resumeFile);
+
+    const res = await fetch(SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(data)
+    });
+    const result = await res.json();
+
+    if(result.status === 'success'){
+      document.getElementById('appForm').style.display = 'none';
+      document.getElementById('successScreen').style.display = 'block';
+    } else {
+      throw new Error(result.message || 'Submission failed');
+    }
+  } catch(err){
+    statusMsg.className = 'status error';
+    statusMsg.textContent = 'Something went wrong submitting your application. Please try again in a moment.';
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Submit Application';
+  }
+});
+</script>
+
+</body>
+</html>
